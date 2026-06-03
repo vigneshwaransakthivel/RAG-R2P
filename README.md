@@ -1,48 +1,96 @@
-# RAG-R2P Prototype
+# RAG-R2P: Research-to-Project Decision Support System
 
-RAG-R2P is a simple full-stack prototype for research paper analysis. The user creates a project idea, uploads research PDF papers, and the system extracts text, stores paper information, compares papers, and calculates relevance percentage against the user's idea.
+RAG-R2P is a full-stack research intelligence system that helps users convert research papers into clear project direction. The system allows users to create a project idea, upload multiple research PDF papers, extract useful paper information, compare papers, calculate relevance, identify research gaps, and support evidence-based project planning.
 
-## Features
+This project is not just a basic PDF chatbot. It is designed as a decision-support system for students and early researchers who struggle to convert multiple research papers into a buildable project idea.
 
-- Create and manage multiple projects
+## Problem Statement
+
+Students and researchers often collect many research papers for a project, but they face difficulties in:
+
+- Understanding which papers are actually useful
+- Comparing methods, datasets, results, and limitations
+- Identifying research gaps
+- Connecting paper evidence to project features
+- Preparing literature review tables manually
+- Turning research papers into a practical project direction
+
+RAG-R2P solves this by analyzing uploaded research papers and generating structured, project-focused insights.
+
+## Key Features
+
+- Create and manage multiple research projects
 - Upload multiple PDF research papers under each project
 - Extract PDF text page-by-page using PyMuPDF
-- Store projects, papers, extracted text, paper information, and relevance scores
-- Extract useful paper info: title, abstract, methodology, dataset, results, limitations, future scope
-- Compare papers in a table
-- Calculate relevance percentage to the project idea
+- Store project details, paper information, extracted text, and analysis results
+- Extract useful paper details such as title, abstract, methodology, dataset, results, limitations, and future scope
+- Compare multiple papers in a structured table
+- Calculate relevance percentage between the research paper and project idea
+- Identify research gaps from uploaded papers
+- Recommend possible project features based on paper evidence
+- Support research-to-project decision making
 - Dark dashboard UI
+- Persistent local database storage
+
+## Main Modules
+
+### 1. Project Workspace
+
+Users can create and manage project ideas with details such as title, domain, problem statement, objective, and keywords.
+
+### 2. Paper Upload and Processing
+
+Users can upload multiple research paper PDFs. The backend extracts text from the papers and stores the extracted content for analysis.
+
+### 3. Paper Information Extraction
+
+The system extracts important details from each paper, including objective, methodology, dataset, results, limitations, and future scope.
+
+### 4. Paper Comparison
+
+Uploaded papers are compared in a structured format to help users understand differences in techniques, strengths, limitations, and usefulness.
+
+### 5. Relevance Scoring
+
+The system calculates how relevant each paper is to the user’s project idea using extracted content and project keywords.
+
+### 6. Research Gap and Project Planning
+
+The system helps identify missing areas across papers and supports project feature planning based on paper evidence.
 
 ## Tech Stack
 
-Backend: FastAPI, SQLAlchemy, Alembic-ready structure, PyMuPDF
-Frontend: Next.js, TypeScript, Tailwind CSS
-Database: SQLite by default for easy prototype running. You can switch to PostgreSQL by changing `DATABASE_URL`.
+### Backend
 
-## Folder Structure
+- FastAPI
+- SQLAlchemy
+- PyMuPDF
+- SQLite
+- Alembic-ready structure
+- Python
 
-```text
-rag-r2p-prototype/
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── config.py
-│   │   ├── database.py
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   └── storage/
-│   ├── requirements.txt
-│   └── README.md
-├── frontend/
-│   ├── app/
-│   ├── components/
-│   ├── lib/
-│   └── package.json
-├── .env.example
-└── README.md
-```
+### Frontend
+
+- Next.js
+- TypeScript
+- Tailwind CSS
+
+### Database
+
+- SQLite by default for easy local prototype running
+- Can be switched to PostgreSQL by changing `DATABASE_URL`
+
+## Setup Instructions
+
+### 1. Backend Setup
+
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy ..\.env.example .env
+uvicorn app.main:app --reload
 
 ## Setup
 
